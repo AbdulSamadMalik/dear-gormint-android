@@ -21,11 +21,21 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Development builds install as com.deargormint.android.dev.
+            applicationIdSuffix = ".dev"
+        }
         release {
+            // Production keeps the base applicationId: com.deargormint.android.
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
+        }
+        create("qa") {
+            // Minified, release-like build for testing, installable alongside production.
+            initWith(getByName("release"))
+            applicationIdSuffix = ".qa"
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {

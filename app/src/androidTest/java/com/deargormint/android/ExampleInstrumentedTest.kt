@@ -19,6 +19,7 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.deargormint.android", appContext.packageName)
+        // applicationId gets an environment suffix on non-production variants.
+        assertTrue(appContext.packageName.startsWith("com.deargormint.android"))
     }
 }
