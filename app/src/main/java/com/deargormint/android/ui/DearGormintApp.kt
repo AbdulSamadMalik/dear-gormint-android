@@ -101,7 +101,7 @@ fun DearGormintApp(
                         selected = selectedTab == 0,
                         onClick = { selectedTab = 0 },
                         icon = { Icon(painterResource(R.drawable.ic_nav_home), contentDescription = null) },
-                        label = { Text("Home", style = DearType.navLabel) },
+                        label = { Text("Ride", style = DearType.navLabel) },
                         colors = navigationColors(),
                     )
                     NavigationBarItem(

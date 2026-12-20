@@ -19,7 +19,9 @@ val PlexFamily = FontFamily(
 val GoogleSansFlexFamily = FontFamily(
     Font(R.font.google_sans_flex_regular, FontWeight.Normal),
     Font(R.font.google_sans_flex_medium, FontWeight.Medium),
+    Font(R.font.google_sans_flex_semibold, FontWeight.SemiBold),
     Font(R.font.google_sans_flex_bold, FontWeight.Bold),
+    Font(R.font.google_sans_flex_extrabold, FontWeight.ExtraBold),
 )
 
 val LocalDearFontFamily = staticCompositionLocalOf { PlexFamily }
@@ -40,7 +42,7 @@ object DearType {
     val captionMedium: TextStyle @Composable get() = style(12, FontWeight.Medium)
     val captionBold: TextStyle @Composable get() = style(12, FontWeight.Bold)
     val caption2: TextStyle @Composable get() = style(11, FontWeight.Normal)
-    val navLabel: TextStyle @Composable get() = style(13, FontWeight.Bold).copy(lineHeight = 22.1.sp)
+    val navLabel: TextStyle @Composable get() = style(13, FontWeight.SemiBold).copy(lineHeight = 22.1.sp)
 
     @Composable
     private fun style(size: Int, weight: FontWeight) = TextStyle(
