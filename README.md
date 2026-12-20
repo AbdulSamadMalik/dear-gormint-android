@@ -2,6 +2,17 @@
 
 A Kotlin/Jetpack Compose port of [Dear Gormint](https://github.com/Pankajtanwarbanna/dear-gormint) iOS App. Mount the phone, start a ride, and the app turns sensor-detected road impacts into a tongue-in-cheek “bump bill”.
 
+## Screenshots
+
+<p align="left">
+  <img src="screenshots/screen_1_1.png" width="250" />
+  <img src="screenshots/screen_1_2.png" width="250" />
+  <img src="screenshots/screen_1_3.png" width="250" />
+  <img src="screenshots/screen_2_1.png" width="250" />
+  <img src="screenshots/screen_2_2.png" width="250" />
+  <img src="screenshots/screen_3.png" width="250" />
+</p>
+
 ## What it does
 
 - Detects impacts from phone motion at roughly 100 Hz.
