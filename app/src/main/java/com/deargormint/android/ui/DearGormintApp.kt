@@ -97,21 +97,21 @@ fun DearGormintApp(
                     NavigationBarItem(
                         selected = selectedTab == 0,
                         onClick = { selectedTab = 0 },
-                        icon = { Icon(painterResource(R.drawable.ic_symbol_home), contentDescription = null) },
+                        icon = { Icon(painterResource(R.drawable.ic_nav_home), contentDescription = null) },
                         label = { Text("Home", style = DearType.caption) },
                         colors = navigationColors(),
                     )
                     NavigationBarItem(
                         selected = selectedTab == 1,
                         onClick = { selectedTab = 1 },
-                        icon = { Icon(painterResource(R.drawable.ic_symbol_date_range), contentDescription = null) },
+                        icon = { Icon(painterResource(R.drawable.ic_nav_history), contentDescription = null) },
                         label = { Text("History", style = DearType.caption) },
                         colors = navigationColors(),
                     )
                     NavigationBarItem(
                         selected = selectedTab == 2,
                         onClick = { selectedTab = 2 },
-                        icon = { Icon(painterResource(R.drawable.ic_symbol_settings), contentDescription = null) },
+                        icon = { Icon(painterResource(R.drawable.ic_nav_settings), contentDescription = null) },
                         label = { Text("Settings", style = DearType.caption) },
                         colors = navigationColors(),
                     )
