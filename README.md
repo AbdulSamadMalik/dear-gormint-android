@@ -1,6 +1,6 @@
 # Dear Gormint (Android)
 
-A Kotlin/Jetpack Compose port of `DearGormintIOS`. Mount the phone, start a ride, and the app turns sensor-detected road impacts into a tongue-in-cheek “bump bill”.
+A Kotlin/Jetpack Compose port of [Dear Gormint](https://github.com/Pankajtanwarbanna/dear-gormint) iOS App. Mount the phone, start a ride, and the app turns sensor-detected road impacts into a tongue-in-cheek “bump bill”.
 
 ## What it does
 
@@ -40,4 +40,3 @@ The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 ## Notes
 
 - IBM Plex Sans and Google Sans Flex are bundled under the SIL Open Font License; the licenses are in `app/src/main/assets`.
-- The iOS project remains the reference implementation in `../DearGormintIOS`.
