@@ -1,0 +1,41 @@
+# Dear Gormint (Android)
+
+A Kotlin/Jetpack Compose port of `DearGormintIOS`. Mount the phone, start a ride, and the app turns sensor-detected road impacts into a tongue-in-cheek “bump bill”.
+
+## What it does
+
+- Detects impacts from phone motion at roughly 100 Hz.
+- Records GPS distance and a simplified route.
+- Streams full motion and location telemetry to per-ride CSV files.
+- Saves ride summaries as JSON and shows the receipt-style home, history, recording and ride-detail screens.
+- Shares a ride summary or the raw CSV files through Android’s share sheet.
+
+## Data and privacy
+
+- No account or backend is used.
+- Ride data lives in app-private storage: `files/Khadda`.
+- Summaries are stored in `Khadda/rides.json`; raw telemetry is stored under `Khadda/Rides/<ride-id>/`.
+- Deleting a ride removes its summary and its CSV directory.
+- Sharing only happens through an explicit Android share action.
+- The ride-detail map uses OpenStreetMap tiles, so map tile requests go to OpenStreetMap when that screen is opened.
+
+## Permissions
+
+- Fine/coarse location: records distance, speed and the route during a ride.
+- Internet: loads OpenStreetMap tiles for the ride-detail map.
+
+Location is optional. If it is denied, motion recording still runs and the app reports “GPS denied - motion only”.
+
+## Build and test
+
+```sh
+./gradlew assembleDebug
+./gradlew testDebugUnitTest
+```
+
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Notes
+
+- IBM Plex Sans is bundled under the SIL Open Font License; the license is in `app/src/main/assets`.
+- The iOS project remains the reference implementation in `../DearGormintIOS`.
