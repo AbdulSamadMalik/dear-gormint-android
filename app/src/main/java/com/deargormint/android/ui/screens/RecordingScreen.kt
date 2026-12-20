@@ -51,6 +51,7 @@ import com.deargormint.android.ui.components.ImpactRow
 import com.deargormint.android.ui.components.MetricGroup
 import com.deargormint.android.ui.components.MetricTileData
 import com.deargormint.android.ui.components.SectionHeading
+import com.deargormint.android.ui.theme.DearGormintLayout
 import com.deargormint.android.ui.theme.DearType
 import com.deargormint.android.ui.theme.ImpactMajor
 import com.deargormint.android.ui.theme.ReceiptCanvas
@@ -92,7 +93,12 @@ fun RecordingScreen(
                 modifier = Modifier
                     .weight(1f)
                     .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
+                    .padding(
+                        start = 16.dp,
+                        top = 16.dp,
+                        end = 16.dp,
+                        bottom = DearGormintLayout.scrollBottomPadding,
+                    ),
                 verticalArrangement = Arrangement.spacedBy(24.dp),
             ) {
                 RecordingHeader(session)

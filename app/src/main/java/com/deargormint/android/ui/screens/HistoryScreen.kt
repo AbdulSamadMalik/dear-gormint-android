@@ -39,6 +39,7 @@ import com.deargormint.android.ui.components.ImpactCost
 import com.deargormint.android.ui.components.ReceiptDivider
 import com.deargormint.android.ui.components.RideRow
 import com.deargormint.android.ui.components.SectionHeading
+import com.deargormint.android.ui.theme.DearGormintLayout
 import com.deargormint.android.ui.theme.DearType
 import com.deargormint.android.ui.theme.ImpactMajor
 import com.deargormint.android.ui.theme.ReceiptCanvas
@@ -66,7 +67,12 @@ fun HistoryScreen(
             modifier = Modifier
                 .widthIn(max = 570.dp)
                 .fillMaxWidth(),
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                top = 16.dp,
+                end = 16.dp,
+                bottom = DearGormintLayout.scrollBottomPadding,
+            ),
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             item {

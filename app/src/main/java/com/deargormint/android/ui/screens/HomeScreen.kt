@@ -37,6 +37,7 @@ import com.deargormint.android.ui.components.DearGormintCard
 import com.deargormint.android.ui.components.ImpactCost
 import com.deargormint.android.ui.components.ReceiptDivider
 import com.deargormint.android.ui.components.RideRow
+import com.deargormint.android.ui.theme.DearGormintLayout
 import com.deargormint.android.ui.theme.DearType
 import com.deargormint.android.ui.theme.ReceiptCanvas
 import com.deargormint.android.ui.theme.ReceiptInk
@@ -62,7 +63,12 @@ fun HomeScreen(
                 .widthIn(max = 570.dp)
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(
+                    start = 16.dp,
+                    top = 16.dp,
+                    end = 16.dp,
+                    bottom = DearGormintLayout.scrollBottomPadding,
+                ),
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             Header()

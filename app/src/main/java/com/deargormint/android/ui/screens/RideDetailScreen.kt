@@ -54,6 +54,7 @@ import com.deargormint.android.ui.components.MetricTileData
 import com.deargormint.android.ui.components.ReceiptDivider
 import com.deargormint.android.ui.components.SectionHeading
 import com.deargormint.android.ui.components.tint
+import com.deargormint.android.ui.theme.DearGormintLayout
 import com.deargormint.android.ui.theme.DearType
 import com.deargormint.android.ui.theme.ImpactMajor
 import com.deargormint.android.ui.theme.ReceiptCanvas
@@ -112,7 +113,12 @@ fun RideDetailScreen(
 
         LazyColumn(
             modifier = Modifier.weight(1f),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                start = 16.dp,
+                top = 16.dp,
+                end = 16.dp,
+                bottom = DearGormintLayout.scrollBottomPadding,
+            ),
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             item { ReportCard(ride) }
