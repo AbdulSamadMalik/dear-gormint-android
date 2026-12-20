@@ -32,6 +32,7 @@ object DearType {
     val title2: TextStyle @Composable get() = style(22, FontWeight.Bold)
     val title3: TextStyle @Composable get() = style(20, FontWeight.Bold)
     val headline: TextStyle @Composable get() = style(17, FontWeight.Medium)
+    val headlineSemiBold: TextStyle @Composable get() = style(17, FontWeight.SemiBold)
     val headlineBold: TextStyle @Composable get() = style(17, FontWeight.Bold)
     val body: TextStyle @Composable get() = style(17, FontWeight.Normal)
     val callout: TextStyle @Composable get() = style(16, FontWeight.Normal)

@@ -99,14 +99,14 @@ fun RideDetailScreen(
             Text(
                 text = "Ride Details",
                 modifier = Modifier.weight(1f),
-                style = DearType.headlineBold,
-                textAlign = TextAlign.Center,
+                style = DearType.headlineSemiBold,
+//                textAlign = TextAlign.Center,
             )
             TextButton(
                 onClick = { isConfirmingDeletion = true },
-                colors = ButtonDefaults.textButtonColors(contentColor = ImpactMajor),
+                colors = ButtonDefaults.textButtonColors(),
             ) {
-                Text("Delete", style = DearType.subheadline)
+                Text("Delete", style = DearType.subheadlineMedium)
             }
         }
 
@@ -215,7 +215,7 @@ fun RideDetailScreen(
 private fun ReportCard(ride: RideSummary) {
     DearGormintCard {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("The bike’s fine. Thanks for asking.", style = DearType.title2)
+//            Text("The bike’s fine. Thanks for asking.", style = DearType.title2)
             ImpactCost(title = "The bump bill", amount = ride.protestTotal)
             Text(
                 text = "Estimated from the bumps your phone recorded.",
