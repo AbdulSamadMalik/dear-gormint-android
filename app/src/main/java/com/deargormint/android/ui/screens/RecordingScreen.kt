@@ -1,6 +1,5 @@
 package com.deargormint.android.ui.screens
 
-import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -40,13 +39,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
 import com.deargormint.android.service.RideSessionState
 import com.deargormint.android.service.RideSessionUiState
 import com.deargormint.android.ui.components.DearGormintCard
@@ -73,16 +69,10 @@ fun RecordingScreen(
 ) {
     var isShowingStopConfirmation by remember { mutableStateOf(false) }
     val view = LocalView.current
-    val activity = LocalContext.current as? Activity
 
     DisposableEffect(Unit) {
         view.keepScreenOn = true
-        val controller = activity?.window?.let { WindowCompat.getInsetsController(it, view) }
-        controller?.hide(WindowInsetsCompat.Type.statusBars())
-        onDispose {
-            view.keepScreenOn = false
-            controller?.show(WindowInsetsCompat.Type.statusBars())
-        }
+        onDispose { view.keepScreenOn = false }
     }
 
     BackHandler {
