@@ -28,6 +28,7 @@ import androidx.compose.ui.res.painterResource
 import com.deargormint.android.R
 import androidx.core.content.ContextCompat
 import com.deargormint.android.MainViewModel
+import com.deargormint.android.data.FontChoice
 import com.deargormint.android.data.ThemeMode
 import com.deargormint.android.ui.screens.HistoryScreen
 import com.deargormint.android.ui.screens.HomeScreen
@@ -45,6 +46,8 @@ fun DearGormintApp(
     viewModel: MainViewModel,
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    fontChoice: FontChoice,
+    onFontChoiceChange: (FontChoice) -> Unit,
 ) {
     val context = LocalContext.current
     val rides by viewModel.store.rides.collectAsState()
@@ -142,6 +145,8 @@ fun DearGormintApp(
                     SettingsScreen(
                         themeMode = themeMode,
                         onThemeModeChange = onThemeModeChange,
+                        fontChoice = fontChoice,
+                        onFontChoiceChange = onFontChoiceChange,
                         modifier = Modifier.padding(innerPadding),
                     )
                 }

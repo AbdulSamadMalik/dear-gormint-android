@@ -9,6 +9,7 @@ A Kotlin/Jetpack Compose port of `DearGormintIOS`. Mount the phone, start a ride
 - Streams full motion and location telemetry to per-ride CSV files.
 - Saves ride summaries as JSON and shows the receipt-style home, history, recording and ride-detail screens.
 - Supports light and dark receipt themes, with an Auto/Light/Dark selector on the Settings tab.
+- Offers a typeface choice between IBM Plex Sans and Google Sans Flex on the Settings tab.
 - Shares a ride summary or the raw CSV files through Android’s share sheet.
 
 ## Data and privacy
@@ -38,5 +39,5 @@ The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Notes
 
-- IBM Plex Sans is bundled under the SIL Open Font License; the license is in `app/src/main/assets`.
+- IBM Plex Sans and Google Sans Flex are bundled under the SIL Open Font License; the licenses are in `app/src/main/assets`.
 - The iOS project remains the reference implementation in `../DearGormintIOS`.

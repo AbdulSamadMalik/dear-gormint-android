@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.deargormint.android.data.FontChoice
 import com.deargormint.android.data.ThemeMode
 import com.deargormint.android.ui.components.BrandHeader
 import com.deargormint.android.ui.components.DearGormintCard
@@ -39,6 +40,8 @@ import com.deargormint.android.ui.theme.ReceiptPaper
 fun SettingsScreen(
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    fontChoice: FontChoice,
+    onFontChoiceChange: (FontChoice) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -72,7 +75,12 @@ fun SettingsScreen(
                         style = DearType.caption,
                         color = ReceiptMuted,
                     )
-                    ThemeModeSelector(selected = themeMode, onSelected = onThemeModeChange)
+                    OptionSelector(
+                        options = ThemeMode.entries,
+                        label = ThemeMode::label,
+                        selected = themeMode,
+                        onSelected = onThemeModeChange,
+                    )
                     Text(
                         text = when (themeMode) {
                             ThemeMode.AUTO -> "Matching your device's light or dark mode."
@@ -81,6 +89,26 @@ fun SettingsScreen(
                         },
                         style = DearType.footnote,
                         color = ReceiptMuted,
+                    )
+                }
+            }
+            DearGormintCard {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("Typeface", style = DearType.headline)
+                    Text(
+                        text = "Choose the voice of the receipt.",
+                        style = DearType.caption,
+                        color = ReceiptMuted,
+                    )
+                    OptionSelector(
+                        options = FontChoice.entries,
+                        label = FontChoice::label,
+                        selected = fontChoice,
+                        onSelected = onFontChoiceChange,
+                    )
+                    Text(
+                        text = "Dear Gormint · ₹1,240 · 12 jhatkas",
+                        style = DearType.body,
                     )
                 }
             }
@@ -106,9 +134,11 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun ThemeModeSelector(
-    selected: ThemeMode,
-    onSelected: (ThemeMode) -> Unit,
+private fun <T> OptionSelector(
+    options: List<T>,
+    label: (T) -> String,
+    selected: T,
+    onSelected: (T) -> Unit,
 ) {
     val shape = RoundedCornerShape(6.dp)
     Row(
@@ -118,8 +148,8 @@ private fun ThemeModeSelector(
             .border(1.dp, ReceiptInk.copy(alpha = 0.16f), shape)
             .selectableGroup(),
     ) {
-        ThemeMode.entries.forEach { mode ->
-            val isSelected = mode == selected
+        options.forEach { option ->
+            val isSelected = option == selected
             Box(
                 modifier = Modifier
                     .weight(1f)
@@ -127,14 +157,14 @@ private fun ThemeModeSelector(
                     .selectable(
                         selected = isSelected,
                         role = Role.RadioButton,
-                        onClick = { onSelected(mode) },
+                        onClick = { onSelected(option) },
                     )
                     .heightIn(min = 48.dp)
                     .padding(horizontal = 8.dp, vertical = 12.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text = mode.label,
+                    text = label(option),
                     style = DearType.subheadlineMedium,
                     color = if (isSelected) ReceiptPaper else ReceiptMuted,
                 )

@@ -1,6 +1,8 @@
 package com.deargormint.android.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -14,32 +16,42 @@ val PlexFamily = FontFamily(
     Font(R.font.ibm_plex_sans_bold, FontWeight.Bold),
 )
 
-object DearType {
-    val largeTitle = plex(34, FontWeight.Medium)
-    val title = plex(28, FontWeight.Medium)
-    val title2 = plex(22, FontWeight.Bold)
-    val title3 = plex(20, FontWeight.Bold)
-    val headline = plex(17, FontWeight.Medium)
-    val headlineBold = plex(17, FontWeight.Bold)
-    val body = plex(17, FontWeight.Normal)
-    val callout = plex(16, FontWeight.Normal)
-    val subheadline = plex(15, FontWeight.Normal)
-    val subheadlineMedium = plex(15, FontWeight.Medium)
-    val footnote = plex(13, FontWeight.Normal)
-    val caption = plex(12, FontWeight.Normal)
-    val captionMedium = plex(12, FontWeight.Medium)
-    val captionBold = plex(12, FontWeight.Bold)
-    val caption2 = plex(11, FontWeight.Normal)
-    val navLabel = plex(13, FontWeight.Bold).copy(lineHeight = 22.1.sp)
+val GoogleSansFlexFamily = FontFamily(
+    Font(R.font.google_sans_flex_regular, FontWeight.Normal),
+    Font(R.font.google_sans_flex_medium, FontWeight.Medium),
+    Font(R.font.google_sans_flex_bold, FontWeight.Bold),
+)
 
-    private fun plex(size: Int, weight: FontWeight) = TextStyle(
-        fontFamily = PlexFamily,
+val LocalDearFontFamily = staticCompositionLocalOf { PlexFamily }
+
+object DearType {
+    val largeTitle: TextStyle @Composable get() = style(34, FontWeight.Medium)
+    val title: TextStyle @Composable get() = style(28, FontWeight.Medium)
+    val title2: TextStyle @Composable get() = style(22, FontWeight.Bold)
+    val title3: TextStyle @Composable get() = style(20, FontWeight.Bold)
+    val headline: TextStyle @Composable get() = style(17, FontWeight.Medium)
+    val headlineBold: TextStyle @Composable get() = style(17, FontWeight.Bold)
+    val body: TextStyle @Composable get() = style(17, FontWeight.Normal)
+    val callout: TextStyle @Composable get() = style(16, FontWeight.Normal)
+    val subheadline: TextStyle @Composable get() = style(15, FontWeight.Normal)
+    val subheadlineMedium: TextStyle @Composable get() = style(15, FontWeight.Medium)
+    val footnote: TextStyle @Composable get() = style(13, FontWeight.Normal)
+    val caption: TextStyle @Composable get() = style(12, FontWeight.Normal)
+    val captionMedium: TextStyle @Composable get() = style(12, FontWeight.Medium)
+    val captionBold: TextStyle @Composable get() = style(12, FontWeight.Bold)
+    val caption2: TextStyle @Composable get() = style(11, FontWeight.Normal)
+    val navLabel: TextStyle @Composable get() = style(13, FontWeight.Bold).copy(lineHeight = 22.1.sp)
+
+    @Composable
+    private fun style(size: Int, weight: FontWeight) = TextStyle(
+        fontFamily = LocalDearFontFamily.current,
         fontSize = size.sp,
         fontWeight = weight,
     )
 }
 
-val Typography = Typography(
+@Composable
+fun dearTypography() = Typography(
     bodyLarge = DearType.body,
     bodyMedium = DearType.subheadline,
     titleLarge = DearType.title2,

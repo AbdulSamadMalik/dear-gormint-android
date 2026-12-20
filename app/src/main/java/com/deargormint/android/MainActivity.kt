@@ -11,9 +11,12 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import com.deargormint.android.data.FontChoice
 import com.deargormint.android.data.ThemeMode
 import com.deargormint.android.ui.DearGormintApp
 import com.deargormint.android.ui.theme.DearGormintTheme
+import com.deargormint.android.ui.theme.GoogleSansFlexFamily
+import com.deargormint.android.ui.theme.PlexFamily
 
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
@@ -23,6 +26,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val themeMode by viewModel.settings.themeMode.collectAsState()
+            val fontChoice by viewModel.settings.fontChoice.collectAsState()
             val darkTheme = when (themeMode) {
                 ThemeMode.AUTO -> isSystemInDarkTheme()
                 ThemeMode.LIGHT -> false
@@ -34,11 +38,19 @@ class MainActivity : ComponentActivity() {
                     navigationBarStyle = systemBarStyle(darkTheme),
                 )
             }
-            DearGormintTheme(darkTheme = darkTheme) {
+            DearGormintTheme(
+                darkTheme = darkTheme,
+                fontFamily = when (fontChoice) {
+                    FontChoice.PLEX -> PlexFamily
+                    FontChoice.GOOGLE_SANS_FLEX -> GoogleSansFlexFamily
+                },
+            ) {
                 DearGormintApp(
                     viewModel = viewModel,
                     themeMode = themeMode,
                     onThemeModeChange = viewModel.settings::setThemeMode,
+                    fontChoice = fontChoice,
+                    onFontChoiceChange = viewModel.settings::setFontChoice,
                 )
             }
         }

@@ -17,6 +17,17 @@ enum class ThemeMode(val label: String) {
     }
 }
 
+enum class FontChoice(val label: String) {
+    PLEX("IBM Plex"),
+    GOOGLE_SANS_FLEX("Google Sans Flex"),
+    ;
+
+    companion object {
+        fun fromName(name: String?): FontChoice =
+            entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: PLEX
+    }
+}
+
 class SettingsStore(context: Context) {
     private val preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
     private val _themeMode = MutableStateFlow(
@@ -24,14 +35,26 @@ class SettingsStore(context: Context) {
     )
     val themeMode: StateFlow<ThemeMode> = _themeMode.asStateFlow()
 
+    private val _fontChoice = MutableStateFlow(
+        FontChoice.fromName(preferences.getString(KEY_FONT_CHOICE, null)),
+    )
+    val fontChoice: StateFlow<FontChoice> = _fontChoice.asStateFlow()
+
     fun setThemeMode(mode: ThemeMode) {
         if (_themeMode.value == mode) return
         preferences.edit().putString(KEY_THEME_MODE, mode.name).apply()
         _themeMode.value = mode
     }
 
+    fun setFontChoice(choice: FontChoice) {
+        if (_fontChoice.value == choice) return
+        preferences.edit().putString(KEY_FONT_CHOICE, choice.name).apply()
+        _fontChoice.value = choice
+    }
+
     private companion object {
         const val PREFERENCES_NAME = "deargormint-settings"
         const val KEY_THEME_MODE = "theme-mode"
+        const val KEY_FONT_CHOICE = "font-choice"
     }
 }
