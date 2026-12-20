@@ -1,27 +1,48 @@
 package com.deargormint.android.ui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.dp
 
-private val DearGormintColors = lightColorScheme(
-    primary = ReceiptInk,
-    onPrimary = ReceiptPaper,
-    primaryContainer = ReceiptInk,
-    onPrimaryContainer = ReceiptPaper,
-    secondary = ReceiptMuted,
-    onSecondary = ReceiptPaper,
-    background = ReceiptCanvas,
-    onBackground = ReceiptInk,
-    surface = ReceiptPaper,
-    onSurface = ReceiptInk,
-    surfaceVariant = ReceiptCanvas,
-    onSurfaceVariant = ReceiptMuted,
-    outline = ReceiptMuted,
-    error = ImpactMajor,
+private val DearGormintLightColorScheme = lightColorScheme(
+    primary = LightDearColors.ink,
+    onPrimary = LightDearColors.paper,
+    primaryContainer = LightDearColors.ink,
+    onPrimaryContainer = LightDearColors.paper,
+    secondary = LightDearColors.muted,
+    onSecondary = LightDearColors.paper,
+    background = LightDearColors.canvas,
+    onBackground = LightDearColors.ink,
+    surface = LightDearColors.paper,
+    onSurface = LightDearColors.ink,
+    surfaceVariant = LightDearColors.canvas,
+    onSurfaceVariant = LightDearColors.muted,
+    outline = LightDearColors.muted,
+    error = LightDearColors.impactMajor,
+)
+
+private val DearGormintDarkColorScheme = darkColorScheme(
+    primary = DarkDearColors.ink,
+    onPrimary = DarkDearColors.paper,
+    primaryContainer = DarkDearColors.ink,
+    onPrimaryContainer = DarkDearColors.paper,
+    secondary = DarkDearColors.muted,
+    onSecondary = DarkDearColors.paper,
+    background = DarkDearColors.canvas,
+    onBackground = DarkDearColors.ink,
+    surface = DarkDearColors.paper,
+    onSurface = DarkDearColors.ink,
+    surfaceVariant = DarkDearColors.canvas,
+    onSurfaceVariant = DarkDearColors.muted,
+    outline = DarkDearColors.muted,
+    error = DarkDearColors.impactMajor,
 )
 
 private val DearGormintShapes = Shapes(
@@ -33,11 +54,20 @@ private val DearGormintShapes = Shapes(
 )
 
 @Composable
-fun DearGormintTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = DearGormintColors,
-        typography = Typography,
-        shapes = DearGormintShapes,
-        content = content,
-    )
+fun DearGormintTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit,
+) {
+    val colors = if (darkTheme) DarkDearColors else LightDearColors
+    CompositionLocalProvider(
+        LocalDearColors provides colors,
+        LocalContentColor provides colors.ink,
+    ) {
+        MaterialTheme(
+            colorScheme = if (darkTheme) DearGormintDarkColorScheme else DearGormintLightColorScheme,
+            typography = Typography,
+            shapes = DearGormintShapes,
+            content = content,
+        )
+    }
 }

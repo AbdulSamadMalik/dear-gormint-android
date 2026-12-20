@@ -8,6 +8,7 @@ A Kotlin/Jetpack Compose port of `DearGormintIOS`. Mount the phone, start a ride
 - Records GPS distance and a simplified route.
 - Streams full motion and location telemetry to per-ride CSV files.
 - Saves ride summaries as JSON and shows the receipt-style home, history, recording and ride-detail screens.
+- Supports light and dark receipt themes, with an Auto/Light/Dark selector on the Settings tab.
 - Shares a ride summary or the raw CSV files through Android’s share sheet.
 
 ## Data and privacy

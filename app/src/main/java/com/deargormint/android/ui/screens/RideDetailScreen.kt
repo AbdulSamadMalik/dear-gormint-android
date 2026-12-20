@@ -316,7 +316,7 @@ private fun ExportSection(
                 shape = RoundedCornerShape(6.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = ReceiptInk,
-                    contentColor = Color.White,
+                    contentColor = ReceiptPaper,
                 ),
             ) {
                 ExportButtonContent("Share Ride Summary")

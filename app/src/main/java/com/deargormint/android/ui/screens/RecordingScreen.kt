@@ -305,9 +305,9 @@ private fun RecordingFooter(
             shape = RoundedCornerShape(6.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = ReceiptInk,
-                contentColor = Color.White,
+                contentColor = ReceiptPaper,
                 disabledContainerColor = ReceiptInk.copy(alpha = 0.5f),
-                disabledContentColor = Color.White,
+                disabledContentColor = ReceiptPaper,
             ),
         ) {
             Icon(painterResource(R.drawable.ic_symbol_close), contentDescription = null, modifier = Modifier.size(20.dp))
@@ -324,6 +324,7 @@ private fun RecordingFooter(
     }
 }
 
+@Composable
 private fun sampleRateColor(rate: Double): Color = when (rate) {
     in 90.0..110.0 -> ReceiptInk
     in 70.0..<90.0, in 110.0..<130.0 -> ReceiptMuted

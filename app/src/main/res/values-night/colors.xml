@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="receipt_canvas">#FF101114</color>
+    <color name="receipt_paper">#FF1B1C20</color>
+</resources>

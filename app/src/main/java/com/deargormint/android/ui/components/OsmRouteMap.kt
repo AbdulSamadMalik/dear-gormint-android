@@ -56,6 +56,12 @@ data class MapMarker(
 
 private const val TILE_SIZE = 256
 
+// OpenStreetMap tiles are always light, so the map overlays keep their own
+// fixed palette instead of following the app theme.
+private val MapSurface = Color(0xFFFFFEFA)
+private val MapInk = Color(0xFF202124)
+private val MapMuted = Color(0xFF565B66)
+
 private data class TileKey(val zoom: Int, val x: Int, val y: Int)
 
 private data class TilePlacement(
@@ -139,8 +145,10 @@ fun OsmRouteMap(
             }
         }
 
+        val markerTints = markers.map { it.severity.tint }
+
         Canvas(modifier = Modifier.fillMaxSize()) {
-            drawRect(ReceiptPaper)
+            drawRect(MapSurface)
             drawTilePlaceholders(placements)
 
             val (topLeftX, topLeftY) = viewport.topLeft(widthPx, heightPx)
@@ -170,7 +178,7 @@ fun OsmRouteMap(
                 }
                 drawPath(
                     path = path,
-                    color = ReceiptInk,
+                    color = MapInk,
                     style = Stroke(
                         width = 4.dp.toPx(),
                         cap = StrokeCap.Round,
@@ -179,16 +187,16 @@ fun OsmRouteMap(
                 )
             }
 
-            markers.forEach { marker ->
+            markers.forEachIndexed { index, marker ->
                 val center = project(marker.coordinate)
                 drawCircle(Color.White, radius = 8.dp.toPx(), center = center)
-                drawCircle(marker.severity.tint, radius = 6.dp.toPx(), center = center)
+                drawCircle(markerTints[index], radius = 6.dp.toPx(), center = center)
             }
 
             route.firstOrNull()?.let { startCoordinate ->
                 val start = project(startCoordinate)
-                drawCircle(ReceiptPaper, radius = 7.dp.toPx(), center = start)
-                drawCircle(ReceiptInk, radius = 4.dp.toPx(), center = start)
+                drawCircle(MapSurface, radius = 7.dp.toPx(), center = start)
+                drawCircle(MapInk, radius = 4.dp.toPx(), center = start)
             }
         }
 
@@ -196,10 +204,10 @@ fun OsmRouteMap(
             text = "© OpenStreetMap contributors",
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .background(ReceiptPaper.copy(alpha = 0.86f))
+                .background(MapSurface.copy(alpha = 0.86f))
                 .padding(horizontal = 4.dp, vertical = 2.dp),
             style = DearType.caption2,
-            color = ReceiptMuted,
+            color = MapMuted,
         )
     }
 }

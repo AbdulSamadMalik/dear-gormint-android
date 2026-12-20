@@ -39,6 +39,7 @@ import com.deargormint.android.ui.theme.DearType
 import com.deargormint.android.ui.theme.ReceiptCanvas
 import com.deargormint.android.ui.theme.ReceiptInk
 import com.deargormint.android.ui.theme.ReceiptMuted
+import com.deargormint.android.ui.theme.ReceiptPaper
 import com.deargormint.android.util.DearGormintFormat
 
 @Composable
@@ -179,9 +180,9 @@ private fun StartButton(
         shape = androidx.compose.foundation.shape.RoundedCornerShape(6.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = ReceiptInk,
-            contentColor = Color.White,
+            contentColor = ReceiptPaper,
             disabledContainerColor = ReceiptInk.copy(alpha = 0.5f),
-            disabledContentColor = Color.White,
+            disabledContentColor = ReceiptPaper,
         ),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
             horizontal = 16.dp,

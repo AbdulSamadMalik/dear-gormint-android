@@ -28,10 +28,12 @@ import androidx.compose.ui.res.painterResource
 import com.deargormint.android.R
 import androidx.core.content.ContextCompat
 import com.deargormint.android.MainViewModel
+import com.deargormint.android.data.ThemeMode
 import com.deargormint.android.ui.screens.HistoryScreen
 import com.deargormint.android.ui.screens.HomeScreen
 import com.deargormint.android.ui.screens.RecordingScreen
 import com.deargormint.android.ui.screens.RideDetailScreen
+import com.deargormint.android.ui.screens.SettingsScreen
 import com.deargormint.android.ui.theme.DearType
 import com.deargormint.android.ui.theme.ReceiptCanvas
 import com.deargormint.android.ui.theme.ReceiptInk
@@ -39,7 +41,11 @@ import com.deargormint.android.ui.theme.ReceiptMuted
 import com.deargormint.android.ui.theme.ReceiptPaper
 
 @Composable
-fun DearGormintApp(viewModel: MainViewModel) {
+fun DearGormintApp(
+    viewModel: MainViewModel,
+    themeMode: ThemeMode,
+    onThemeModeChange: (ThemeMode) -> Unit,
+) {
     val context = LocalContext.current
     val rides by viewModel.store.rides.collectAsState()
     val persistenceError by viewModel.store.persistenceError.collectAsState()
@@ -102,6 +108,13 @@ fun DearGormintApp(viewModel: MainViewModel) {
                         label = { Text("History", style = DearType.caption) },
                         colors = navigationColors(),
                     )
+                    NavigationBarItem(
+                        selected = selectedTab == 2,
+                        onClick = { selectedTab = 2 },
+                        icon = { Icon(painterResource(R.drawable.ic_symbol_settings), contentDescription = null) },
+                        label = { Text("Settings", style = DearType.caption) },
+                        colors = navigationColors(),
+                    )
                 }
             },
         ) { innerPadding ->
@@ -116,11 +129,19 @@ fun DearGormintApp(viewModel: MainViewModel) {
                     )
                 }
 
-                else -> saveableStateHolder.SaveableStateProvider(1) {
+                1 -> saveableStateHolder.SaveableStateProvider(1) {
                     HistoryScreen(
                         rides = rides,
                         onRideSelected = { selectedRideId = it },
                         onDeleteRide = viewModel.store::delete,
+                        modifier = Modifier.padding(innerPadding),
+                    )
+                }
+
+                else -> saveableStateHolder.SaveableStateProvider(2) {
+                    SettingsScreen(
+                        themeMode = themeMode,
+                        onThemeModeChange = onThemeModeChange,
                         modifier = Modifier.padding(innerPadding),
                     )
                 }

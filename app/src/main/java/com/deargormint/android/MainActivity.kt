@@ -7,6 +7,11 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.deargormint.android.data.ThemeMode
 import com.deargormint.android.ui.DearGormintApp
 import com.deargormint.android.ui.theme.DearGormintTheme
 
@@ -15,14 +20,34 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
-        )
+        enableEdgeToEdge()
         setContent {
-            DearGormintTheme {
-                DearGormintApp(viewModel)
+            val themeMode by viewModel.settings.themeMode.collectAsState()
+            val darkTheme = when (themeMode) {
+                ThemeMode.AUTO -> isSystemInDarkTheme()
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
+            }
+            LaunchedEffect(darkTheme) {
+                enableEdgeToEdge(
+                    statusBarStyle = systemBarStyle(darkTheme),
+                    navigationBarStyle = systemBarStyle(darkTheme),
+                )
+            }
+            DearGormintTheme(darkTheme = darkTheme) {
+                DearGormintApp(
+                    viewModel = viewModel,
+                    themeMode = themeMode,
+                    onThemeModeChange = viewModel.settings::setThemeMode,
+                )
             }
         }
     }
+
+    private fun systemBarStyle(darkTheme: Boolean): SystemBarStyle =
+        if (darkTheme) {
+            SystemBarStyle.dark(Color.TRANSPARENT)
+        } else {
+            SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        }
 }
