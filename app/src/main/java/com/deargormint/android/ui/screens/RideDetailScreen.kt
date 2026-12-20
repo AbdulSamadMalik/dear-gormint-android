@@ -106,7 +106,7 @@ fun RideDetailScreen(
                 onClick = { isConfirmingDeletion = true },
                 colors = ButtonDefaults.textButtonColors(contentColor = ImpactMajor),
             ) {
-                Text("Delete")
+                Text("Delete", style = DearType.subheadline)
             }
         }
 
@@ -356,9 +356,10 @@ private fun ExportButtonContent(label: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(0.dp)
     ) {
         Icon(painterResource(R.drawable.ic_symbol_share), contentDescription = null, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.size(8.dp))
+        Spacer(Modifier.size(14.dp))
         Text(label, style = DearType.subheadlineMedium)
     }
 }

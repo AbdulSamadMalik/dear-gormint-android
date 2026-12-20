@@ -23,8 +23,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.deargormint.android.model.ImpactEvent
 import com.deargormint.android.model.ImpactSeverity
 import com.deargormint.android.model.ProtestRateCard
@@ -228,8 +230,8 @@ fun ImpactRow(
 @Composable
 fun BrandHeader(modifier: Modifier = Modifier) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text("Dear Gormint", style = DearType.headlineBold)
-        Text("Bengaluru", style = DearType.caption, color = ReceiptMuted)
+        Text("Dear Gormint", style = DearType.headlineBold.copy(fontWeight = FontWeight.SemiBold))
+        Text("India", style = DearType.caption.copy(fontWeight = FontWeight.Medium, fontSize = 15.sp), color = ReceiptMuted)
     }
 }
 

@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import com.deargormint.android.R
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.deargormint.android.model.RideSummary
 import com.deargormint.android.service.RideSessionState
 import com.deargormint.android.service.RideSessionUiState
@@ -90,7 +91,7 @@ private fun Header() {
                 style = DearType.largeTitle,
             )
             Text(
-                text = "Bengaluru roads. My lower back says thanks.",
+                text = "Indian roads. My lower back says thanks.",
                 style = DearType.subheadline,
                 color = ReceiptMuted,
             )
@@ -193,11 +194,11 @@ private fun StartButton(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(painterResource(R.drawable.ic_symbol_location_on), contentDescription = null, modifier = Modifier.size(20.dp))
+            Icon(painterResource(R.drawable.ic_ph_map_pin_bold), contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(Modifier.size(8.dp))
             Text("Start Ride", style = DearType.headline)
             Spacer(Modifier.weight(1f))
-            Icon(painterResource(R.drawable.ic_symbol_arrow_forward), contentDescription = null, modifier = Modifier.size(20.dp))
+            Icon(painterResource(R.drawable.ic_ph_caret_right_bold), contentDescription = null, modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -205,15 +206,15 @@ private fun StartButton(
 @Composable
 private fun SafetyNote() {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Icon(
-            painter = painterResource(R.drawable.ic_symbol_warning),
-            contentDescription = null,
-            tint = ReceiptMuted,
-            modifier = Modifier.size(16.dp),
-        )
+//        Icon(
+//            painter = painterResource(R.drawable.ic_symbol_warning),
+//            contentDescription = null,
+//            tint = ReceiptMuted,
+//            modifier = Modifier.size(16.dp),
+//        )
         Text(
             text = "Use a vibration-dampening mount. Mount before moving and use the phone only when stopped.",
-            style = DearType.caption,
+            style = DearType.caption.copy(fontSize = 15.sp),
             color = ReceiptMuted,
         )
     }

@@ -106,10 +106,10 @@ fun SettingsScreen(
                         selected = fontChoice,
                         onSelected = onFontChoiceChange,
                     )
-                    Text(
-                        text = "Dear Gormint · ₹1,240 · 12 jhatkas",
-                        style = DearType.body,
-                    )
+//                    Text(
+//                        text = "Dear Gormint · ₹1,240 · 12 jhatkas",
+//                        style = DearType.body,
+//                    )
                 }
             }
             DearGormintCard {
@@ -117,7 +117,7 @@ fun SettingsScreen(
                     Text("About", style = DearType.headline)
                     Text("Dear Gormint", style = DearType.subheadlineMedium)
                     Text(
-                        text = "A bump bill for Bengaluru roads.",
+                        text = "A bump bill for Indian roads.",
                         style = DearType.caption,
                         color = ReceiptMuted,
                     )
