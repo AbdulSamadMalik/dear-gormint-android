@@ -15,11 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -28,6 +23,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import com.deargormint.android.R
 import androidx.compose.ui.unit.dp
 import com.deargormint.android.model.RideSummary
 import com.deargormint.android.service.RideSessionState
@@ -154,7 +151,7 @@ private fun RecentRides(
                 ) {
                     RideRow(ride = ride, modifier = Modifier.weight(1f))
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        painter = painterResource(R.drawable.ic_symbol_keyboard_arrow_right),
                         contentDescription = null,
                         tint = ReceiptMuted.copy(alpha = 0.65f),
                         modifier = Modifier.size(20.dp),
@@ -195,11 +192,11 @@ private fun StartButton(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Icons.Filled.LocationOn, contentDescription = null, modifier = Modifier.size(20.dp))
+            Icon(painterResource(R.drawable.ic_symbol_location_on), contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(Modifier.size(8.dp))
             Text("Start Ride", style = DearType.headline)
             Spacer(Modifier.weight(1f))
-            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(20.dp))
+            Icon(painterResource(R.drawable.ic_symbol_arrow_forward), contentDescription = null, modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -208,7 +205,7 @@ private fun StartButton(
 private fun SafetyNote() {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Icon(
-            imageVector = Icons.Filled.Warning,
+            painter = painterResource(R.drawable.ic_symbol_warning),
             contentDescription = null,
             tint = ReceiptMuted,
             modifier = Modifier.size(16.dp),

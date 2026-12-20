@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -31,6 +29,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import com.deargormint.android.R
 import androidx.compose.ui.unit.dp
 import com.deargormint.android.model.RideSummary
 import com.deargormint.android.ui.components.BrandHeader
@@ -107,7 +107,7 @@ fun HistoryScreen(
                                 RideRow(ride = ride, modifier = Modifier.weight(1f))
                                 IconButton(onClick = { rideToDelete = ride }) {
                                     Icon(
-                                        imageVector = Icons.Filled.Delete,
+                                        painter = painterResource(R.drawable.ic_symbol_delete),
                                         contentDescription = "Delete ride",
                                         tint = ReceiptMuted,
                                         modifier = Modifier.size(20.dp),

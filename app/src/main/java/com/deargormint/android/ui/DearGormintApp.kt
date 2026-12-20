@@ -6,9 +6,6 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -27,6 +24,8 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import com.deargormint.android.R
 import androidx.core.content.ContextCompat
 import com.deargormint.android.MainViewModel
 import com.deargormint.android.ui.screens.HistoryScreen
@@ -92,14 +91,14 @@ fun DearGormintApp(viewModel: MainViewModel) {
                     NavigationBarItem(
                         selected = selectedTab == 0,
                         onClick = { selectedTab = 0 },
-                        icon = { Icon(Icons.Filled.Home, contentDescription = null) },
+                        icon = { Icon(painterResource(R.drawable.ic_symbol_home), contentDescription = null) },
                         label = { Text("Home", style = DearType.caption) },
                         colors = navigationColors(),
                     )
                     NavigationBarItem(
                         selected = selectedTab == 1,
                         onClick = { selectedTab = 1 },
-                        icon = { Icon(Icons.Filled.DateRange, contentDescription = null) },
+                        icon = { Icon(painterResource(R.drawable.ic_symbol_date_range), contentDescription = null) },
                         label = { Text("History", style = DearType.caption) },
                         colors = navigationColors(),
                     )
