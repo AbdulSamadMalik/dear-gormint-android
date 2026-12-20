@@ -30,6 +30,7 @@ object DearType {
     val captionMedium = plex(12, FontWeight.Medium)
     val captionBold = plex(12, FontWeight.Bold)
     val caption2 = plex(11, FontWeight.Normal)
+    val navLabel = plex(13, FontWeight.Bold).copy(lineHeight = 22.1.sp)
 
     private fun plex(size: Int, weight: FontWeight) = TextStyle(
         fontFamily = PlexFamily,
