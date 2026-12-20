@@ -1,6 +1,6 @@
 # Dear Gormint (Android)
 
-[Direct Download Link](https://link2.it/qVBRE)
+[Direct Download Link](https://link2.it/57rAb)
 
 A Kotlin/Jetpack Compose port of [Dear Gormint](https://github.com/Pankajtanwarbanna/dear-gormint) iOS App. Mount the phone, start a ride, and the app turns sensor-detected road impacts into a tongue-in-cheek “bump bill”.
 
