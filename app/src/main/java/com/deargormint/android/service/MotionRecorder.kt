@@ -14,7 +14,9 @@ import kotlin.math.sqrt
 class MotionRecorder(context: Context) : SensorEventListener {
     private val sensorManager =
         context.applicationContext.getSystemService(Context.SENSOR_SERVICE) as? SensorManager
-    private val accelerometer = sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+    private val accelerometer =
+        sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER, true)
+            ?: sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
     private val linearAcceleration =
         sensorManager?.getDefaultSensor(Sensor.TYPE_LINEAR_ACCELERATION)
     private val gravitySensor = sensorManager?.getDefaultSensor(Sensor.TYPE_GRAVITY)

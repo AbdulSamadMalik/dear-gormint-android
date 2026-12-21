@@ -61,26 +61,30 @@ fun DearGormintApp(
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
     ) {
-        viewModel.session.startRide()
+        viewModel.startRide()
     }
 
     val startRide = {
-        if (hasLocationPermission(context)) {
-            viewModel.session.startRide()
+        val missingPermissions = buildList {
+            if (!hasLocationPermission(context)) {
+                add(Manifest.permission.ACCESS_FINE_LOCATION)
+                add(Manifest.permission.ACCESS_COARSE_LOCATION)
+            }
+            if (!hasNotificationPermission(context)) {
+                add(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+        if (missingPermissions.isEmpty()) {
+            viewModel.startRide()
         } else {
-            permissionLauncher.launch(
-                arrayOf(
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                    Manifest.permission.ACCESS_COARSE_LOCATION,
-                )
-            )
+            permissionLauncher.launch(missingPermissions.toTypedArray())
         }
     }
 
     if (session.isPresentingRecorder) {
         RecordingScreen(
             session = session,
-            onStopRide = viewModel.session::stopRide,
+            onStopRide = viewModel::stopRide,
         )
     } else if (selectedRide != null) {
         RideDetailScreen(
@@ -200,3 +204,9 @@ private fun hasLocationPermission(context: Context): Boolean {
     ) == PackageManager.PERMISSION_GRANTED
     return fine || coarse
 }
+
+private fun hasNotificationPermission(context: Context): Boolean =
+    ContextCompat.checkSelfPermission(
+        context,
+        Manifest.permission.POST_NOTIFICATIONS,
+    ) == PackageManager.PERMISSION_GRANTED
