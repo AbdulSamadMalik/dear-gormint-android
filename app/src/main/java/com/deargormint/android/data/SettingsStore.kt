@@ -40,6 +40,17 @@ class SettingsStore(context: Context) {
     )
     val fontChoice: StateFlow<FontChoice> = _fontChoice.asStateFlow()
 
+    private val _onboardingCompleted = MutableStateFlow(
+        preferences.getBoolean(KEY_ONBOARDING_COMPLETED, false),
+    )
+    val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()
+
+    fun completeOnboarding() {
+        if (_onboardingCompleted.value) return
+        preferences.edit().putBoolean(KEY_ONBOARDING_COMPLETED, true).apply()
+        _onboardingCompleted.value = true
+    }
+
     fun setThemeMode(mode: ThemeMode) {
         if (_themeMode.value == mode) return
         preferences.edit().putString(KEY_THEME_MODE, mode.name).apply()
@@ -56,5 +67,6 @@ class SettingsStore(context: Context) {
         const val PREFERENCES_NAME = "deargormint-settings"
         const val KEY_THEME_MODE = "theme-mode"
         const val KEY_FONT_CHOICE = "font-choice"
+        const val KEY_ONBOARDING_COMPLETED = "onboarding-completed"
     }
 }

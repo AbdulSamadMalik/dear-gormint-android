@@ -1,10 +1,5 @@
 package com.deargormint.android.ui
 
-import android.Manifest
-import android.content.Context
-import android.content.pm.PackageManager
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -23,15 +18,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import com.deargormint.android.R
-import androidx.core.content.ContextCompat
 import com.deargormint.android.MainViewModel
 import com.deargormint.android.data.FontChoice
 import com.deargormint.android.data.ThemeMode
 import com.deargormint.android.ui.screens.HistoryScreen
 import com.deargormint.android.ui.screens.HomeScreen
+import com.deargormint.android.ui.screens.OnboardingScreen
 import com.deargormint.android.ui.screens.RecordingScreen
 import com.deargormint.android.ui.screens.RideDetailScreen
 import com.deargormint.android.ui.screens.SettingsScreen
@@ -49,39 +43,18 @@ fun DearGormintApp(
     fontChoice: FontChoice,
     onFontChoiceChange: (FontChoice) -> Unit,
 ) {
-    val context = LocalContext.current
     val rides by viewModel.store.rides.collectAsState()
     val persistenceError by viewModel.store.persistenceError.collectAsState()
     val session by viewModel.session.uiState.collectAsState()
+    val onboardingCompleted by viewModel.settings.onboardingCompleted.collectAsState()
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     var selectedRideId by rememberSaveable { mutableStateOf<String?>(null) }
     val selectedRide = rides.firstOrNull { it.id == selectedRideId }
     val saveableStateHolder = rememberSaveableStateHolder()
 
-    val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestMultiplePermissions(),
-    ) {
-        viewModel.startRide()
-    }
-
-    val startRide = {
-        val missingPermissions = buildList {
-            if (!hasLocationPermission(context)) {
-                add(Manifest.permission.ACCESS_FINE_LOCATION)
-                add(Manifest.permission.ACCESS_COARSE_LOCATION)
-            }
-            if (!hasNotificationPermission(context)) {
-                add(Manifest.permission.POST_NOTIFICATIONS)
-            }
-        }
-        if (missingPermissions.isEmpty()) {
-            viewModel.startRide()
-        } else {
-            permissionLauncher.launch(missingPermissions.toTypedArray())
-        }
-    }
-
-    if (session.isPresentingRecorder) {
+    if (!onboardingCompleted) {
+        OnboardingScreen(onFinished = viewModel.settings::completeOnboarding)
+    } else if (session.isPresentingRecorder) {
         RecordingScreen(
             session = session,
             onStopRide = viewModel::stopRide,
@@ -130,7 +103,7 @@ fun DearGormintApp(
                     HomeScreen(
                         rides = rides,
                         session = session,
-                        onStartRide = startRide,
+                        onStartRide = viewModel::startRide,
                         onRideSelected = { selectedRideId = it },
                         modifier = Modifier.padding(innerPadding),
                     )
@@ -192,21 +165,3 @@ private fun navigationColors() = NavigationBarItemDefaults.colors(
     unselectedIconColor = ReceiptMuted,
     unselectedTextColor = ReceiptMuted,
 )
-
-private fun hasLocationPermission(context: Context): Boolean {
-    val fine = ContextCompat.checkSelfPermission(
-        context,
-        Manifest.permission.ACCESS_FINE_LOCATION,
-    ) == PackageManager.PERMISSION_GRANTED
-    val coarse = ContextCompat.checkSelfPermission(
-        context,
-        Manifest.permission.ACCESS_COARSE_LOCATION,
-    ) == PackageManager.PERMISSION_GRANTED
-    return fine || coarse
-}
-
-private fun hasNotificationPermission(context: Context): Boolean =
-    ContextCompat.checkSelfPermission(
-        context,
-        Manifest.permission.POST_NOTIFICATIONS,
-    ) == PackageManager.PERMISSION_GRANTED
