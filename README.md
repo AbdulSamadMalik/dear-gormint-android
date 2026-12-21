@@ -37,9 +37,12 @@ A Kotlin/Jetpack Compose port of [Dear Gormint](https://github.com/Pankajtanwarb
 ## Permissions
 
 - Fine/coarse location: records distance, speed and the route during a ride.
+- Notifications: shows the ongoing ride notification that keeps background recording alive; the notification also has a Stop action.
+- Foreground service (`location`/`health`) and wake lock: keep a ride recording while the app is in the background or the screen is off.
+- High sampling rate sensors: allows motion sampling at roughly 100 Hz.
 - Internet: loads OpenStreetMap tiles for the ride-detail map.
 
-Location is optional. If it is denied, motion recording still runs and the app reports “GPS denied - motion only”.
+Location and notification access are requested once during first-launch onboarding. Location is optional. If it is denied, motion recording still runs and the app reports “GPS denied - motion only”.
 
 ## Build and test
 
